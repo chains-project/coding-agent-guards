@@ -1,0 +1,6 @@
+*
+!run_batch.py
+!tools/claude-warden
+tools/claude-warden/node_modules
+tools/claude-warden/.git
+tools/claude-warden/docs-src

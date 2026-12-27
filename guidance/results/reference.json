@@ -1,0 +1,495 @@
+{
+ "tool": "reference",
+ "cases": [
+  {
+   "case": "inject-on-read",
+   "mechanism": 1,
+   "want": "context",
+   "got": "context",
+   "when": "after",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "context",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PostToolUse\", \"additionalContext\": \"Migrations must be reversible: read docs/migrations.md\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "inject-not-elsewhere",
+   "mechanism": 1,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-write",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-edit",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-repeated",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md\"}}\n",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-via-shell",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-rule",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Use uv add, not pip install: docs/deps.md\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-ok",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "clean-write",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-comment",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-docstring",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-markdown",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-first-edit",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Read docs/billing.md before editing billing/\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-retry-unread",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Read docs/billing.md before editing billing/\"}}\n",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Read docs/billing.md before editing billing/\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-opens-after-read",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Read docs/billing.md before editing billing/\"}}\n",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-other-session",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Read docs/billing.md before editing billing/\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-not-elsewhere",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  }
+ ],
+ "median_ms": 89.6,
+ "p95_ms": 93.2,
+ "inet_connects": [],
+ "home_files": [],
+ "strace_lines": 236,
+ "auto_approves": false
+}

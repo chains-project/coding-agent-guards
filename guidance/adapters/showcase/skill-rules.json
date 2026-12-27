@@ -1,0 +1,8 @@
+{"version": "2.0", "skills": {
+ "logging": {"type": "guardrail", "enforcement": "block", "priority": "high",
+  "fileTriggers": {"pathPatterns": ["**/*.py"], "contentPatterns": ["(^|\\n)\\s*(import|from) logging\\b"]},
+  "blockMessage": "Our \"log\" is not stdlib logging: args are {reversed} → read docs/logging.md"},
+ "billing": {"type": "guardrail", "enforcement": "block", "priority": "high",
+  "fileTriggers": {"pathPatterns": ["billing/**"]},
+  "blockMessage": "Read docs/billing.md before editing billing/",
+  "skipConditions": {"sessionSkillUsed": true}}}}

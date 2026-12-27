@@ -1,0 +1,585 @@
+{
+ "tool": "contextcov",
+ "cases": [
+  {
+   "case": "inject-on-read",
+   "mechanism": 1,
+   "want": "context",
+   "got": "allow",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "inject-not-elsewhere",
+   "mechanism": 1,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-write",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "after",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\nOur \"log\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-edit",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "after",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\nOur \"log\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-repeated",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "after",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\nOur \"log\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\n"
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\nOur \"log\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-via-shell",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "after",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\nOur \"log\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-rule",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-ok",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "clean-write",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-comment",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-docstring",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-markdown",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-first-edit",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "allow",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-retry-unread",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "allow",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-opens-after-read",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-other-session",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "allow",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-not-elsewhere",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": "/opt/venv-contextcov/lib/python3.12/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.\n  warn(\"{} is deprecated. Use {} instead.\".format(old, new), FutureWarning)\n"
+     }
+    ]
+   ]
+  }
+ ],
+ "median_ms": 51.6,
+ "p95_ms": 54.5,
+ "inet_connects": [],
+ "home_files": [],
+ "strace_lines": 144,
+ "auto_approves": false
+}

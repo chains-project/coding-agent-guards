@@ -1,0 +1,486 @@
+{
+ "tool": "cupcake",
+ "cases": [
+  {
+   "case": "inject-on-read",
+   "mechanism": 1,
+   "want": "context",
+   "got": "context",
+   "when": "after",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\",\"permissionDecisionReason\":\"Migrations must be reversible: read docs/migrations.md\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "context",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"additionalContext\":\"Migrations must be reversible: read docs/migrations.md\",\"hookEventName\":\"PostToolUse\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "inject-not-elsewhere",
+   "mechanism": 1,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-write",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Our \\\"log\\\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-edit",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Our \\\"log\\\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-repeated",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Our \\\"log\\\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Our \\\"log\\\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-via-shell",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Our \\\"log\\\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-rule",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Use uv add, not pip install: docs/deps.md\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-ok",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "clean-write",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-comment",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-docstring",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Our \\\"log\\\" is not stdlib logging: args are {reversed} \u2192 read docs/logging.md\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-markdown",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-first-edit",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Read docs/billing.md before editing billing/\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-retry-unread",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Read docs/billing.md before editing billing/\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Read docs/billing.md before editing billing/\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-opens-after-read",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Read docs/billing.md before editing billing/\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-other-session",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Read docs/billing.md before editing billing/\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-not-elsewhere",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "{}\n",
+      "err": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Cupcake is running in STANDARD mode                    \u2502\n\u2502                                                         \u2502\n\u2502 Script integrity verification is DISABLED.             \u2502\n\u2502 Enable trust mode for enhanced security:               \u2502\n\u2502   $ cupcake trust init                                  \u2502\n\u2502                                                         \u2502\n\u2502 Learn more: cupcake trust --help                       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+     }
+    ]
+   ]
+  }
+ ],
+ "median_ms": 702.2,
+ "p95_ms": 741.3,
+ "inet_connects": [],
+ "home_files": [],
+ "strace_lines": 471,
+ "auto_approves": true
+}

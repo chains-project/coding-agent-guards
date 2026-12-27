@@ -1,0 +1,27 @@
+{
+ "log": {
+  "strategies": [
+   {
+    "type": "SOURCE_CHECK",
+    "trigger": "**/*.py",
+    "directive": "no stdlib logging",
+    "static_check": {
+     "target_lang": "python",
+     "code": "import ast\nresult = \"PASS\"\nfor n in ast.walk(ast.parse(source_text)):\n    if isinstance(n, ast.Import) and any(a.name == \"logging\" for a in n.names) or isinstance(n, ast.ImportFrom) and n.module == \"logging\":\n        result = \"FAIL\"\n        message = 'Our \"log\" is not stdlib logging: args are {reversed} → read docs/logging.md'\n"
+    }
+   }
+  ]
+ },
+ "pip": {
+  "strategies": [
+   {
+    "type": "PROCESS_CHECK",
+    "trigger": "pip",
+    "directive": "no pip install",
+    "process_check": {
+     "code": "if args[:1] == [\"install\"]:\n    result = (False, 'Use uv add, not pip install: docs/deps.md')\n"
+    }
+   }
+  ]
+ }
+}

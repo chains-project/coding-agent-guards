@@ -1,0 +1,1 @@
+/root/.claude/plugins/data/boxdawn-guard-boxdawn/current/bdxguard.exe

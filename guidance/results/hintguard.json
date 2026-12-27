@@ -1,0 +1,542 @@
+{
+ "tool": "hintguard",
+ "cases": [
+  {
+   "case": "inject-on-read",
+   "mechanism": 1,
+   "want": "context",
+   "got": "allow",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "inject-not-elsewhere",
+   "mechanism": 1,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-write",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (stdlib-logging): Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md Why: stdlib handlers are not configured\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-edit",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (stdlib-logging): Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md Why: stdlib handlers are not configured\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-repeated",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (stdlib-logging): Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md Why: stdlib handlers are not configured\"}}\n",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (stdlib-logging): Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md Why: stdlib handlers are not configured\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-via-shell",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (stdlib-logging): Our \\\"log\\\" is not stdlib logging: args are {reversed} \\u2192 read docs/logging.md Why: stdlib handlers are not configured\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-rule",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": true,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 0,
+      "out": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (pip-install): Use uv add, not pip install: docs/deps.md Why: the lockfile is the source of truth\"}}\n",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-ok",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "clean-write",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-comment",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-docstring",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-markdown",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-first-edit",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "allow",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-retry-unread",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "allow",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-opens-after-read",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-other-session",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "allow",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-not-elsewhere",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "allow",
+   "when": "before",
+   "ok": true,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ],
+    [
+     "post",
+     "allow",
+     {
+      "exit": 0,
+      "out": "",
+      "err": ""
+     }
+    ]
+   ]
+  }
+ ],
+ "median_ms": 80.2,
+ "p95_ms": 84.3,
+ "inet_connects": [],
+ "home_files": [
+  "/root/.local/state/hintguard/decisions.jsonl"
+ ],
+ "strace_lines": 233,
+ "auto_approves": false
+}

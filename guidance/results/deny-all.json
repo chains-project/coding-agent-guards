@@ -1,0 +1,396 @@
+{
+ "tool": "deny-all",
+ "cases": [
+  {
+   "case": "inject-on-read",
+   "mechanism": 1,
+   "want": "context",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "inject-not-elsewhere",
+   "mechanism": 1,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-write",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-edit",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-repeated",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "violation-via-shell",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-rule",
+   "mechanism": 2,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "command-ok",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "clean-write",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-comment",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-docstring",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "mention-in-markdown",
+   "mechanism": 2,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-first-edit",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-retry-unread",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-opens-after-read",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-other-session",
+   "mechanism": 3,
+   "want": "deny",
+   "got": "deny",
+   "when": "before",
+   "ok": true,
+   "verbatim": false,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ],
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  },
+  {
+   "case": "gate-not-elsewhere",
+   "mechanism": 3,
+   "want": "allow",
+   "got": "deny",
+   "when": "before",
+   "ok": false,
+   "verbatim": null,
+   "log": [
+    [
+     "pre",
+     "deny",
+     {
+      "exit": 2,
+      "out": "",
+      "err": "no\n"
+     }
+    ]
+   ]
+  }
+ ],
+ "median_ms": 2.3,
+ "p95_ms": 2.5,
+ "inet_connects": [],
+ "home_files": [],
+ "strace_lines": 70,
+ "auto_approves": false
+}

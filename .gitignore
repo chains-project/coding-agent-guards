@@ -1,0 +1,6 @@
+data/
+tools/
+results/raw/
+__pycache__/
+.venv/
+plan-*.md

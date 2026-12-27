@@ -1,0 +1,6 @@
+[pip-install]
+rewrite = "Use uv add, not pip install: docs/deps.md"
+why = "the lockfile is the source of truth"
+[stdlib-logging]
+rewrite = 'Our "log" is not stdlib logging: args are {reversed} → read docs/logging.md'
+why = "stdlib handlers are not configured"

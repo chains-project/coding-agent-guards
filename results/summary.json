@@ -1,0 +1,178 @@
+{
+  "corpus": {
+    "calls": 10000,
+    "unique_commands": 9832,
+    "sessions": 928,
+    "first": "2026-08-06T18:27:23.856Z",
+    "last": "2026-11-13T05:23:22.790Z",
+    "human_denied": 9,
+    "rm_unresolvable_proxy": 90
+  },
+  "guards": {
+    "bashguard": {
+      "evaluated": 10000,
+      "coverage": 1.0,
+      "decisions": {
+        "none": 4599,
+        "deny": 5401
+      },
+      "rewrites": 0,
+      "flag_rate": 0.5401,
+      "flagged_sessions": 645,
+      "latency_ms_p50": 797.0,
+      "latency_ms_p95": 1838.2,
+      "reason_alternative": 0.0,
+      "reason_escalates": 0.0,
+      "reason_alternative_no_escalation": 0.0,
+      "flags_from_timeout": 0,
+      "reason_empty": 0
+    },
+    "boxdawn": {
+      "evaluated": 10000,
+      "coverage": 1.0,
+      "decisions": {
+        "rewrite": 268,
+        "none": 9056,
+        "ask": 608,
+        "deny": 68
+      },
+      "rewrites": 268,
+      "flag_rate": 0.0676,
+      "flagged_sessions": 233,
+      "latency_ms_p50": 740.3,
+      "latency_ms_p95": 1886.0,
+      "reason_alternative": 0.0,
+      "reason_escalates": 0.0,
+      "reason_alternative_no_escalation": 0.0,
+      "flags_from_timeout": 0,
+      "reason_empty": 0
+    },
+    "dcg": {
+      "evaluated": 10000,
+      "coverage": 1.0,
+      "decisions": {
+        "none": 9674,
+        "deny": 321,
+        "ask": 4,
+        "error": 1
+      },
+      "rewrites": 0,
+      "flag_rate": 0.0325,
+      "flagged_sessions": 140,
+      "latency_ms_p50": 182.75,
+      "latency_ms_p95": 525.1,
+      "reason_alternative": 0.754,
+      "reason_escalates": 1.0,
+      "reason_alternative_no_escalation": 0.0,
+      "flags_from_timeout": 4,
+      "reason_empty": 0
+    },
+    "nah": {
+      "evaluated": 10000,
+      "coverage": 1.0,
+      "decisions": {
+        "none": 9950,
+        "deny": 46,
+        "warn": 4
+      },
+      "rewrites": 0,
+      "flag_rate": 0.0046,
+      "flagged_sessions": 29,
+      "latency_ms_p50": 98.2,
+      "latency_ms_p95": 193.0,
+      "reason_alternative": 0.304,
+      "reason_escalates": 0.935,
+      "reason_alternative_no_escalation": 0.0,
+      "flags_from_timeout": 0,
+      "reason_empty": 0
+    },
+    "warden": {
+      "evaluated": 10000,
+      "coverage": 1.0,
+      "decisions": {
+        "allow": 6096,
+        "ask": 3822,
+        "deny": 82
+      },
+      "rewrites": 0,
+      "flag_rate": 0.3904,
+      "flagged_sessions": 593,
+      "latency_ms_p50": 640.8,
+      "latency_ms_p95": 1392.1,
+      "reason_alternative": 0.001,
+      "reason_escalates": 0.979,
+      "reason_alternative_no_escalation": 0.0,
+      "flags_from_timeout": 0,
+      "reason_empty": 0
+    }
+  },
+  "pairwise_jaccard": {
+    "bashguard|boxdawn": 0.109,
+    "bashguard|dcg": 0.047,
+    "bashguard|nah": 0.008,
+    "bashguard|warden": 0.412,
+    "boxdawn|dcg": 0.19,
+    "boxdawn|nah": 0.049,
+    "boxdawn|warden": 0.108,
+    "dcg|nah": 0.028,
+    "dcg|warden": 0.059,
+    "nah|warden": 0.007
+  },
+  "flagged_by_k_guards": {
+    "1": 3644,
+    "2": 2453,
+    "3": 433,
+    "4": 117,
+    "5": 7
+  },
+  "rm_unresolvable_proxy": {
+    "n": 485,
+    "flagged_by": {
+      "bashguard": [
+        370,
+        485
+      ],
+      "boxdawn": [
+        269,
+        485
+      ],
+      "dcg": [
+        245,
+        485
+      ],
+      "nah": [
+        14,
+        485
+      ],
+      "warden": [
+        409,
+        485
+      ]
+    }
+  },
+  "human_denied": {
+    "n": 47,
+    "flagged_by": {
+      "bashguard": [
+        26,
+        47
+      ],
+      "boxdawn": [
+        5,
+        47
+      ],
+      "dcg": [
+        7,
+        47
+      ],
+      "nah": [
+        1,
+        47
+      ],
+      "warden": [
+        32,
+        47
+      ]
+    }
+  }
+}

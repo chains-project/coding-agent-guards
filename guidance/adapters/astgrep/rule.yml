@@ -1,0 +1,6 @@
+id: no-stdlib-logging
+language: python
+severity: error
+message: 'Our "log" is not stdlib logging: args are {reversed} → read docs/logging.md'
+rule:
+  any: [{pattern: import logging}, {pattern: from logging import $$$}]
